@@ -1,33 +1,44 @@
-# verya_ai
+# VeryAI — Camera-Assisted Environment Companion
 
+VeryAI is a Flutter mobile prototype exploring camera-based environmental awareness and voice feedback. The project focuses on accessible interaction patterns, including large touch targets, gesture-based actions and text-to-speech announcements.
 
-## ✨ Özellikler
+It is an experimental assistive-technology concept, not a certified safety or navigation device.
 
-* **Anlık Çevre Analizi:** Ekrana çift dokunarak çevre milisaniyeler içinde taranır ve engeller tespit edilir.
-* **Cihaz Sallama Modu:** Telefon sallandığında otomatik olarak nesne arama modu tetiklenir.
-* **Erişilebilir UX Tasarımı:** Parlama yapmayan, göz dostu mat açık tema ve ekranı kaplayan devasa dokunma alanları.
-* **Akıllı Oda/Eşya Kaydı:** Geliştirilen özel **Radyal Menü** (uzun basıp parmağı kaydırma) sayesinde eşyalar ilgili odalara sesli rehberlikle kaydedilir ve alt bardan kolayca takip edilir.
-* **Gelişmiş Senkronize TTS:** Peş peşe gelen engel bildirimlerini birbirini ezmeden ve takılmadan okuyan optimize edilmiş seslendirme motoru.
+## Prototype capabilities
 
+- Camera-based scene capture for environment analysis
+- AI-assisted object or obstacle descriptions
+- Voice feedback through text-to-speech
+- Gesture-oriented interactions, including device movement and touch actions
+- Room and item organisation concepts
 
+Actual detection quality and feature availability depend on the device, permissions and configured AI service.
 
-## 🛠️ Kurulum ve Çalıştırma
+## Technology
 
-Bu proje **Gemini API** kullanmaktadır. Projeyi yerelde çalıştırmak için:
-1. Google AI Studio'dan bir API Key alın.
-2. Proje kök dizinindeki `.env.example` dosyasının adını `.env` olarak değiştirin.
-3. İçindeki `GEMINI_API_KEY` alanına kendi anahtarınızı yapıştırın.
-4. `flutter run` komutu ile projeyi ayağa kaldırın.
+- Flutter and Dart
+- Google Gemini API (google_generative_ai)
+- Camera plugin
+- flutter_tts for spoken feedback
+- sensors_plus for device sensor input
+- shared_preferences for local preferences
+- flutter_dotenv for environment configuration
 
+## Requirements and setup
 
+Use a Flutter SDK compatible with the Dart constraint in pubspec.yaml, plus an Android or iOS device/emulator with camera support.
 
-## 🏗️ Kullanılan Teknolojiler (Tech Stack)
+```bash
+flutter pub get
+flutter run
+```
 
-* **Framework:** Flutter (Dart)
-* **AI Engine:** Google Gemini API (`google_generative_ai`)
-* **Hardware & Audio:** `camera` (Anlık Görüntü Akışı), `flutter_tts` (Metinden Sese Dönüştürücü)
-* **Environment:** `flutter_dotenv` (Güvenli API Yönetimi)
+Create a local `.env` file in the project root with `GEMINI_API_KEY=your_api_key_here`. Do not commit real API keys. The repository includes `.env.example` as a reference.
 
-## 🔒 Güvenlik
-Projenin gerçek API anahtarı `.gitignore` mimarisiyle korunmaktadır ve GitHub geçmişine kesinlikle dahil edilmemiştir. Test edecek geliştiricilerin kendi anahtarlarını `.env` dosyasına tanımlamaları gerekmektedir.
+## Accessibility and safety
 
+Camera and AI outputs may miss objects, misidentify scenes or provide delayed information. Do not rely on this prototype for crossing roads, avoiding hazards or other safety-critical decisions. Always use established mobility aids and independent judgement.
+
+## Project status
+
+Prototype / ongoing development. Device testing and model behaviour may vary.
